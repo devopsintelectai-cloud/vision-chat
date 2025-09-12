@@ -137,7 +137,7 @@ export const FilterArea: React.FC<FilterAreaProps> = ({
       <div className="md:hidden fixed top-20 right-4 z-50">
         <button
           onClick={() => setIsSidebarExpanded(!isSidebarExpanded)}
-          className="bg-teal-500 hover:bg-teal-600 text-white p-2 rounded-full shadow-lg transition-all duration-300"
+          className="bg-orange hover:bg-orange-dark text-white p-2 rounded-full shadow-lg transition-all duration-300"
         >
           <ChevronRight className={`w-5 h-5 transition-transform duration-300 ${
             isSidebarExpanded ? 'rotate-180' : ''
@@ -156,19 +156,19 @@ export const FilterArea: React.FC<FilterAreaProps> = ({
        {/* Sidebar */}
        <div className={`${
          isSidebarExpanded ? 'translate-x-0' : 'translate-x-full'
-       } md:translate-x-0 fixed md:relative top-0 right-0 h-full w-64 bg-white border-l border-gray-200 flex flex-col shadow-sm transition-transform duration-300 ease-in-out z-40 md:z-auto`}>
-        <div className="px-3 py-2 border-b border-gray-200 flex items-center justify-between bg-white">
+       } md:translate-x-0 fixed md:relative top-0 right-0 h-full w-64 bg-dark-secondary border-l border-dark flex flex-col shadow-sm transition-transform duration-300 ease-in-out z-40 md:z-auto`}>
+        <div className="px-3 py-2 border-b border-dark flex items-center justify-between bg-dark-secondary">
            <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-black" />
+              <Filter className="w-4 h-4 text-dark-primary" />
               <div>
-                <h2 className="text-sm font-semibold text-black">Filtros</h2>
-                <p className="text-xs text-gray-500 -mt-0.5">Análises pré-configuradas</p>
+                <h2 className="text-sm font-semibold text-dark-primary">Filtros</h2>
+                <p className="text-xs text-dark-secondary -mt-0.5">Análises pré-configuradas</p>
               </div>
             </div>
             {/* Close button for mobile */}
             <button
               onClick={() => setIsSidebarExpanded(false)}
-              className="md:hidden text-gray-500 hover:text-gray-700"
+              className="md:hidden text-dark-secondary hover:text-dark-primary"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -176,20 +176,20 @@ export const FilterArea: React.FC<FilterAreaProps> = ({
 
       <div className="flex-1 overflow-y-auto p-2 space-y-2">
         {FILTER_CATEGORIES.map(category => (
-          <div key={category.id} className="bg-white rounded border border-gray-200 shadow-sm">
+          <div key={category.id} className="bg-dark-tertiary rounded border border-dark shadow-sm">
             <button
               onClick={() => toggleCategory(category.id)}
-              className="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-gray-50 transition-colors rounded"
+              className="w-full px-3 py-2 flex items-center justify-between text-left hover:bg-dark-secondary transition-colors rounded"
             >
               <div className="flex items-center gap-2">
-                <div className="text-gray-600">
+                <div className="text-dark-secondary">
                   {category.icon}
                 </div>
-                <span className="font-medium text-gray-800 text-xs">{category.label}</span>
+                <span className="font-medium text-dark-primary text-xs">{category.label}</span>
               </div>
               {expandedCategories.includes(category.id) ? 
-                <ChevronDown className="w-4 h-4 text-gray-500" /> : 
-                <ChevronRight className="w-4 h-4 text-gray-500" />
+                <ChevronDown className="w-4 h-4 text-dark-secondary" /> : 
+                <ChevronRight className="w-4 h-4 text-dark-secondary" />
               }
             </button>
             
@@ -201,8 +201,8 @@ export const FilterArea: React.FC<FilterAreaProps> = ({
                     onClick={() => handleFilterSelect(option)}
                     className={`w-full text-left px-2 py-1 rounded text-xs transition-colors ${
                       selectedFilter?.id === option.id
-                        ? 'bg-teal-100 text-teal-800 border border-teal-200'
-                        : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200'
+                        ? 'bg-orange/20 text-orange-light border border-orange/30'
+                        : 'bg-dark-secondary hover:bg-dark-tertiary text-dark-secondary border border-dark'
                     }`}
                   >
                     <div className="flex items-center gap-2">

@@ -113,25 +113,25 @@ export const FilterSubChat: React.FC<FilterSubChatProps> = ({
   };
 
   return (
-    <div className="bg-white border-b border-gray-200 p-2 shadow-sm">
+    <div className="bg-dark-secondary border-b border-dark p-2 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Filter className="w-3 h-3 text-teal-600" />
+          <Filter className="w-3 h-3 text-orange" />
           <div>
-            <h3 className="text-sm font-medium text-gray-700">Análise Geral {selectedFilter.label} - {analysisType}</h3>
+            <h3 className="text-sm font-medium text-dark-primary">Análise Geral {selectedFilter.label} - {analysisType}</h3>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={onCancel}
-            className="px-3 py-1 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors text-xs font-medium"
+            className="px-3 py-1 bg-dark-tertiary text-dark-secondary rounded hover:bg-dark border border-dark transition-colors text-xs font-medium"
           >
             Cancelar
           </button>
           <button
             onClick={handleSendMessage}
             disabled={isLoading}
-            className="px-3 py-1 bg-teal-500 text-white rounded hover:bg-teal-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1 text-xs"
+            className="px-3 py-1 bg-orange text-white rounded hover:bg-orange-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1 text-xs"
           >
             {isLoading ? (
               <>
@@ -147,16 +147,16 @@ export const FilterSubChat: React.FC<FilterSubChatProps> = ({
           </button>
           <button
             onClick={onCancel}
-            className="p-1 hover:bg-gray-100 rounded transition-colors"
+            className="p-1 hover:bg-dark-tertiary rounded transition-colors"
           >
-            <X className="w-4 h-4 text-gray-500" />
+            <X className="w-4 h-4 text-dark-secondary" />
           </button>
         </div>
       </div>
         
         {isIndividualAnalysis ? (
           <div className="mt-2">
-            <p className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
+            <p className="text-xs text-dark-secondary bg-dark-tertiary p-2 rounded">
               💬 Para análises individuais, digite os dados diretamente no chat abaixo (nome, ID, telefone, etc.)
             </p>
           </div>
@@ -166,14 +166,14 @@ export const FilterSubChat: React.FC<FilterSubChatProps> = ({
               <div className="space-y-2 mt-2">
                 {selectedFilter.dataFields.map(field => (
                   <div key={field.key}>
-                    <label className="block text-xs font-medium text-gray-700 mb-1">
-                      {field.label} {field.required && <span className="text-red-500">*</span>}
+                    <label className="block text-xs font-medium text-dark-primary mb-1">
+                      {field.label} {field.required && <span className="text-red-400">*</span>}
                     </label>
                     <input
                       type="text"
                       value={formData[field.key] || ''}
                       onChange={(e) => onFormChange(field.key, e.target.value)}
-                      className="w-full px-2 py-1 border border-gray-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-transparent"
+                      className="w-full px-2 py-1 border border-dark bg-dark-tertiary text-dark-primary rounded text-xs focus:outline-none focus:ring-1 focus:ring-orange focus:border-transparent"
                       placeholder={`Digite ${field.label.toLowerCase()}`}
                     />
                   </div>

@@ -40,24 +40,24 @@ const RightSidebar: React.FC<RightSidebarProps> = ({ onSectionChange, currentSec
   ];
 
   return (
-    <div className={`fixed left-0 top-0 h-full bg-white border-r border-gray-200 shadow-lg transition-all duration-300 z-40 ${
+    <div className={`fixed left-0 top-0 h-full bg-dark-secondary border-r border-dark shadow-lg transition-all duration-300 z-40 ${
       isCollapsed ? 'w-16' : 'w-64'
     } md:w-64`}>
       {/* Toggle Button */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3 top-1/2 transform -translate-y-1/2 bg-white border border-gray-200 rounded-full p-1 shadow-md hover:shadow-lg transition-shadow z-50 md:hidden"
+        className="absolute -right-3 top-1/2 transform -translate-y-1/2 bg-dark-secondary border border-dark rounded-full p-1 shadow-md hover:shadow-lg transition-shadow z-50 md:hidden"
       >
         {isCollapsed ? (
-          <ChevronRight className="w-4 h-4 text-gray-600" />
+          <ChevronRight className="w-4 h-4 text-dark-secondary" />
         ) : (
-          <ChevronLeft className="w-4 h-4 text-gray-600" />
+          <ChevronLeft className="w-4 h-4 text-dark-secondary" />
         )}
       </button>
 
       {/* Header */}
-      <div className="p-4 border-b border-gray-200">
-        <h2 className={`font-semibold text-gray-800 transition-opacity ${
+      <div className="p-4 border-b border-dark">
+        <h2 className={`font-semibold text-dark-primary transition-opacity ${
           isCollapsed ? 'opacity-0 md:opacity-100' : 'opacity-100'
         }`}>
           Funcionalidades
@@ -76,17 +76,17 @@ const RightSidebar: React.FC<RightSidebarProps> = ({ onSectionChange, currentSec
               onClick={() => onSectionChange(section.id)}
               className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all duration-200 mb-2 ${
                 isActive
-                  ? 'bg-gray-100 text-gray-800 border-l-4 border-teal-500'
-                  : 'text-gray-700 hover:bg-gray-50'
+                  ? 'bg-dark-tertiary text-dark-primary border-l-4 border-orange'
+                  : 'text-dark-secondary hover:bg-dark-tertiary'
               }`}
             >
               <div className={`p-2 rounded-lg ${
                 isActive
-                  ? 'bg-teal-100'
-                  : 'bg-gray-100'
+                  ? 'bg-orange/20'
+                  : 'bg-dark-tertiary'
               }`}>
                 <Icon className={`w-4 h-4 ${
-                  isActive ? 'text-teal-600' : 'text-gray-600'
+                  isActive ? 'text-orange' : 'text-dark-secondary'
                 }`} />
               </div>
               <span className={`font-medium transition-opacity ${

@@ -67,33 +67,33 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       if (items.length === 0) return null;
 
       return (
-        <div key="quantitativos-table" className="my-4 overflow-hidden rounded-lg border border-gray-200 bg-white">
-          <div className="bg-teal-50 px-4 py-3 border-b border-gray-200">
-            <h3 className="text-lg font-semibold text-teal-800 flex items-center gap-2">
+        <div key="quantitativos-table" className="my-4 overflow-hidden rounded-lg border border-dark bg-dark-secondary">
+          <div className="bg-orange/20 px-4 py-3 border-b border-dark">
+            <h3 className="text-lg font-semibold text-orange-light flex items-center gap-2">
               <BarChart3 className="w-5 h-5" />
               Quantitativos
             </h3>
           </div>
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-dark-tertiary">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 border-b border-gray-200">
+                <th className="px-4 py-3 text-left text-sm font-medium text-dark-primary border-b border-dark">
                   Métrica
                 </th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 border-b border-gray-200">
+                <th className="px-4 py-3 text-left text-sm font-medium text-dark-primary border-b border-dark">
                   Valor
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white">
+            <tbody className="bg-dark-secondary">
               {items.map((item, idx) => (
-                <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-700 border-b border-gray-100">
+                <tr key={idx} className="hover:bg-dark-tertiary transition-colors">
+                  <td className="px-4 py-3 text-sm font-medium text-dark-primary border-b border-dark">
                     {item.metric}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-900 font-semibold border-b border-gray-100">
+                  <td className="px-4 py-3 text-sm text-dark-primary font-semibold border-b border-dark">
                     {item.value === 'Não identificado' || item.value === 'Não identificado.' ? (
-                      <span className="text-gray-500 italic flex items-center gap-1">
+                      <span className="text-dark-secondary italic flex items-center gap-1">
                         <AlertCircle className="w-4 h-4" />
                         Não identificado
                       </span>
@@ -118,28 +118,28 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       );
 
       elements.push(
-        <div key={`table-${elements.length}`} className="my-4 overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div key={`table-${elements.length}`} className="my-4 overflow-hidden rounded-lg border border-dark bg-dark-secondary">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-dark-tertiary">
               <tr>
                 {headers.map((header, idx) => (
-                  <th key={idx} className="px-4 py-3 text-left text-sm font-medium text-gray-700 border-b border-gray-200">
+                  <th key={idx} className="px-4 py-3 text-left text-sm font-medium text-dark-primary border-b border-dark">
                     {header}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="bg-white">
+            <tbody className="bg-dark-secondary">
               {rows.map((row, rowIdx) => (
-                <tr key={rowIdx} className="hover:bg-gray-50 transition-colors">
+                <tr key={rowIdx} className="hover:bg-dark-tertiary transition-colors">
                   {row.map((cell, cellIdx) => {
                     const isMetricCell = cellIdx === 0;
                     const isValueCell = cellIdx === 1;
                     
                     return (
-                      <td key={cellIdx} className={`px-4 py-3 text-sm border-b border-gray-100 ${
-                        isMetricCell ? 'font-medium text-gray-700' : 
-                        isValueCell ? 'text-gray-900 font-semibold' : 'text-gray-600'
+                      <td key={cellIdx} className={`px-4 py-3 text-sm border-b border-dark ${
+                        isMetricCell ? 'font-medium text-dark-primary' : 
+                        isValueCell ? 'text-dark-primary font-semibold' : 'text-dark-secondary'
                       }`}>
                         {cell}
                       </td>
@@ -161,8 +161,8 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         <div key={`list-${elements.length}`} className="my-4">
           <ul className="space-y-2">
             {listItems.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
-                <span className="text-gray-400">•</span>
+              <li key={idx} className="flex items-start gap-2 text-sm text-dark-primary">
+                <span className="text-dark-secondary">•</span>
                 <span className="leading-relaxed">{item.replace(/^-\s*/, '')}</span>
               </li>
             ))}
@@ -221,7 +221,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         
         elements.push(
           <div key={`h1-${index}`} className="my-6 first:mt-0">
-            <h1 className="text-xl font-bold text-gray-800 pb-2 border-b-2 border-teal-500">
+            <h1 className="text-xl font-bold text-dark-primary pb-2 border-b-2 border-orange">
               {trimmedLine.replace('# ', '')}
             </h1>
           </div>
@@ -238,24 +238,24 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         if (title === 'Quantitativos') {
           elements.push(
             <div key={`h2-${index}`} className="my-4">
-              <div className="bg-teal-50 px-4 py-3 rounded-lg border border-teal-200">
-                <h2 className="text-lg font-semibold text-teal-800 mb-0">{title}</h2>
+              <div className="bg-orange/20 px-4 py-3 rounded-lg border border-orange/30">
+                <h2 className="text-lg font-semibold text-orange-light mb-0">{title}</h2>
               </div>
             </div>
           );
         } else if (title === 'Relatorio') {
           elements.push(
             <div key={`h2-${index}`} className="my-4">
-              <div className="bg-gray-50 px-4 py-3 rounded-lg border border-gray-200">
-                <h2 className="text-lg font-semibold text-gray-800 mb-0">Relatório</h2>
+              <div className="bg-dark-tertiary px-4 py-3 rounded-lg border border-dark">
+                <h2 className="text-lg font-semibold text-dark-primary mb-0">Relatório</h2>
               </div>
             </div>
           );
         } else if (title === 'Insight da IA') {
           elements.push(
             <div key={`h2-${index}`} className="my-4">
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 rounded-xl border border-blue-200 shadow-sm">
-                <h2 className="text-lg font-semibold text-blue-800 mb-0 flex items-center gap-2">
+              <div className="bg-gradient-to-r from-orange/20 to-orange/10 px-6 py-4 rounded-xl border border-orange/30 shadow-sm">
+                <h2 className="text-lg font-semibold text-orange-light mb-0 flex items-center gap-2">
                   <Lightbulb className="w-5 h-5" />
                   Insight da IA
                 </h2>
@@ -272,7 +272,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         
         elements.push(
           <div key={`divider-${index}`} className="my-4">
-            <div className="border-t border-gray-200"></div>
+            <div className="border-t border-dark"></div>
           </div>
         );
       } else if (trimmedLine && !inTable && !inList) {
@@ -298,8 +298,8 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         if (isInsightsSection) {
           // Estilo especial para parágrafos da seção Insight da IA
           elements.push(
-            <div key={`insights-p-${index}`} className="my-3 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 rounded-lg border-l-4 border-blue-400">
-              <p className="text-sm text-blue-900 leading-relaxed font-medium">
+            <div key={`insights-p-${index}`} className="my-3 bg-gradient-to-r from-orange/20 to-orange/10 px-6 py-4 rounded-lg border-l-4 border-orange">
+              <p className="text-sm text-orange-light leading-relaxed font-medium">
                 {trimmedLine}
               </p>
             </div>
@@ -307,8 +307,8 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         } else if (isRelatorioSection) {
           // Estilo especial para parágrafos da seção Relatório
           elements.push(
-            <div key={`relatorio-p-${index}`} className="my-3 bg-gray-50 px-4 py-3 rounded-lg border-l-4 border-gray-300">
-              <p className="text-sm text-gray-800 leading-relaxed">
+            <div key={`relatorio-p-${index}`} className="my-3 bg-dark-tertiary px-4 py-3 rounded-lg border-l-4 border-dark-secondary">
+              <p className="text-sm text-dark-primary leading-relaxed">
                 {trimmedLine}
               </p>
             </div>
@@ -316,7 +316,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
         } else {
           // Regular paragraph para outras seções
           elements.push(
-            <p key={`p-${index}`} className="my-3 text-sm text-gray-700 leading-relaxed">
+            <p key={`p-${index}`} className="my-3 text-sm text-dark-primary leading-relaxed">
               {trimmedLine}
             </p>
           );
@@ -338,7 +338,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     // Se for texto simples, renderizar como parágrafo normal
     return (
       <div className="markdown-content">
-        <p className="text-sm text-gray-700 leading-relaxed">
+        <p className="text-sm text-dark-primary leading-relaxed">
           {processedContent}
         </p>
       </div>
@@ -384,33 +384,33 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     if (items.length === 0) return null;
 
     return (
-      <div key="quantitativos-table" className="my-4 overflow-hidden rounded-lg border border-gray-200 bg-white">
-        <div className="bg-teal-50 px-4 py-3 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-teal-800 flex items-center gap-2">
+      <div key="quantitativos-table" className="my-4 overflow-hidden rounded-lg border border-dark bg-dark-secondary">
+        <div className="bg-orange/20 px-4 py-3 border-b border-dark">
+          <h3 className="text-lg font-semibold text-orange-light flex items-center gap-2">
             <BarChart3 className="w-5 h-5" />
             Quantitativos
           </h3>
         </div>
         <table className="w-full">
-          <thead className="bg-gray-50">
+          <thead className="bg-dark-tertiary">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 border-b border-gray-200">
+              <th className="px-4 py-3 text-left text-sm font-medium text-dark-primary border-b border-dark">
                 Métrica
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-700 border-b border-gray-200">
+              <th className="px-4 py-3 text-left text-sm font-medium text-dark-primary border-b border-dark">
                 Valor
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white">
+          <tbody className="bg-dark-secondary">
             {items.map((item, idx) => (
-              <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                <td className="px-4 py-3 text-sm font-medium text-gray-700 border-b border-gray-100">
+              <tr key={idx} className="hover:bg-dark-tertiary transition-colors">
+                <td className="px-4 py-3 text-sm font-medium text-dark-primary border-b border-dark">
                   {item.metric}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-900 font-semibold border-b border-gray-100">
+                <td className="px-4 py-3 text-sm text-dark-primary font-semibold border-b border-dark">
                   {item.value === 'Não identificado' || item.value === 'Não identificado.' ? (
-                    <span className="text-gray-500 italic flex items-center gap-1">
+                    <span className="text-dark-secondary italic flex items-center gap-1">
                       <AlertCircle className="w-4 h-4" />
                       Não identificado
                     </span>

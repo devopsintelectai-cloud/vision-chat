@@ -30,7 +30,7 @@ export const DashboardLayout: React.FC = () => {
 
 
   return (
-    <div className="h-screen flex bg-gradient-to-br from-gray-50 to-white overflow-hidden">
+    <div className="h-screen flex bg-dark-primary overflow-hidden">
       <div className="flex-1 min-w-0">
         <ChatArea 
           selectedFilter={selectedFilter}
