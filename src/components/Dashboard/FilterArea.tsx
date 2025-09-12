@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useAuth } from '../../contexts/AuthContext';
 import { useChat } from '../../contexts/ChatContext';
 import { sendChatMessage } from '../../services/api';
 import { Filter, Users, UserCheck, Calendar, Clock, User, Phone, Hash, ChevronDown, ChevronRight, Send } from 'lucide-react';
@@ -42,17 +41,17 @@ const FILTER_CATEGORIES: FilterCategory[] = [
           {
             id: 'vendedor_geral_semanal',
             label: 'Semanal',
-            message: 'Gerar análise weekly geral de todos os vendedores'
+            message: 'Gerar análise semanal de todos os vendedores'
           },
           {
             id: 'vendedor_geral_mensal',
             label: 'Mensal',
-            message: 'Gerar análise month geral de todos os vendedores'
+            message: 'Gerar análise mensal de todos os vendedores'
           },
           {
             id: 'vendedor_geral_anual',
             label: 'Anual',
-            message: 'Gerar análise year geral de todos os vendedores'
+            message: 'Gerar análise anual de todos os vendedores'
           }
         ]
       }
@@ -70,17 +69,17 @@ const FILTER_CATEGORIES: FilterCategory[] = [
           {
             id: 'cliente_geral_semanal',
             label: 'Semanal',
-            message: 'Gerar análise weekly geral de todos os clientes'
+            message: 'Gerar análise semanal de todos os clientes'
           },
           {
             id: 'cliente_geral_mensal',
             label: 'Mensal',
-            message: 'Gerar análise month geral de todos os clientes'
+            message: 'Gerar análise mensal de todos os clientes'
           },
           {
             id: 'cliente_geral_anual',
             label: 'Anual',
-            message: 'Gerar análise year geral de todos os clientes'
+            message: 'Gerar análise anual de todos os clientes'
           }
         ]
       }
@@ -107,8 +106,10 @@ export const FilterArea: React.FC<FilterAreaProps> = ({
   const [expandedSubcategories, setExpandedSubcategories] = useState<string[]>([]);
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
   
-  const { user, getWebhook } = useAuth();
   const { addMessage, removeMessage } = useChat();
+  
+  // Webhook URL atualizado
+  const getWebhook = () => 'https://webhook-flows.intelectai.com.br/webhook/Yan-Coversacional';
 
   const toggleCategory = (categoryId: string) => {
     setExpandedCategories(prev => 

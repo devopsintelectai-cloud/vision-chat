@@ -1,7 +1,6 @@
 import React from 'react';
 import { Filter, Send, X } from 'lucide-react';
 import { useChat } from '../../contexts/ChatContext';
-import { useAuth } from '../../contexts/AuthContext';
 import { sendChatMessage } from '../../services/api';
 
 interface FilterOption {
@@ -38,7 +37,10 @@ export const FilterSubChat: React.FC<FilterSubChatProps> = ({
   canSendMessage
 }) => {
   const { addMessage, removeMessage } = useChat();
-  const { user, getWebhook } = useAuth();
+  
+  // Mock user and webhook since we removed authentication
+  const user = { email: 'user@example.com' };
+  const getWebhook = () => 'https://webhook-flows.intelectai.com.br/webhook/Yan-Coversacional';
 
   const handleSendMessage = async () => {
     if (!selectedFilter || !user) return;

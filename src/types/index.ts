@@ -1,13 +1,4 @@
-export interface User {
-  email: string;
-  password: string;
-}
-
-export interface LoginResponse {
-  success: boolean;
-  webhook?: string;
-  message?: string;
-}
+// Chat related types
 
 export interface Message {
   text: string;
